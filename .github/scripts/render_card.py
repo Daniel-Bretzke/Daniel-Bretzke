@@ -1,4 +1,4 @@
-"""PCB Circuit + Retro-Futuristic Terminal SVG Card Generator (pure stdlib).
+"""PCB Circuit + Dark Terminal Green SVG Card Generator (pure stdlib).
 
 Generates dark (card.svg) and light (card-light.svg) variants driven by real GitHub
 contribution data and recently pushed public repositories.
@@ -13,31 +13,31 @@ from html import escape
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace"
 
 DARK = dict(
-    bg="#0d1520",
-    surface="#111d2c",
-    border="#23384f",
-    header_bg="#0a111a",
-    text="#e6f1ff",
-    sub="#8aa4bf",
-    key="#38bdf8",
-    accent_blue="#38bdf8",
-    accent_green="#22c55e",
-    accent_yellow="#facc15",
-    track="#1c2d42",
+    bg="#090b0d",
+    surface="#0e1114",
+    border="#1e242a",
+    header_bg="#07090b",
+    text="#e4e8ec",
+    sub="#7a848e",
+    key="#4ade80",
+    accent_main="#22c55e",
+    accent_bright="#4ade80",
+    accent_dim="#15803d",
+    track="#1a2026",
 )
 
 LIGHT = dict(
-    bg="#f4f8fc",
+    bg="#f3f5f7",
     surface="#ffffff",
-    border="#c3d5e8",
-    header_bg="#e6eff8",
-    text="#0f1f33",
-    sub="#4b647d",
-    key="#0284c7",
-    accent_blue="#0284c7",
-    accent_green="#16a34a",
-    accent_yellow="#ca8a04",
-    track="#d5e3f0",
+    border="#cfd6dd",
+    header_bg="#e8ecef",
+    text="#11161a",
+    sub="#545e68",
+    key="#15803d",
+    accent_main="#16a34a",
+    accent_bright="#15803d",
+    accent_dim="#166534",
+    track="#dde3e8",
 )
 
 
@@ -66,7 +66,6 @@ def fetch_stats(user, token):
     total = sum(yearly.values())
     current_year = yearly.get(f"y{now.year}", 0)
 
-    # Fetch 3 most recently pushed public repositories (excluding profile repo itself)
     repos_raw = api(f"https://api.github.com/users/{user}/repos?sort=pushed&direction=desc&per_page=10", token)
     recent = []
     for r in repos_raw:
@@ -87,94 +86,93 @@ def trunc(text, maxlen):
 
 
 def build_pcb_panel(done, goal):
-    """Left panel: fixed dark PCB board with 10 traces/LEDs energized by real progress."""
+    """Left panel: matte near-black PCB board with phosphor-green traces and LEDs."""
     ratio = min(done / goal, 1.0)
     active_nodes = int(ratio * 10)
     if done > 0 and active_nodes == 0:
         active_nodes = 1
 
-    # 10 traces radiating from central MCU chip (center around x=166, y=156)
     traces = [
-        ("M 134 130 L 96 130 L 78 112 L 48 112", 48, 112, "#38bdf8", "T01"),
-        ("M 134 144 L 88 144 L 68 144 L 48 144", 48, 144, "#38bdf8", "T02"),
-        ("M 134 158 L 96 158 L 78 176 L 48 176", 48, 176, "#38bdf8", "T03"),
-        ("M 148 122 L 148 90 L 116 70 L 88 70", 88, 70, "#22c55e", "T04"),
-        ("M 166 122 L 166 70", 166, 70, "#22c55e", "T05"),
-        ("M 184 122 L 184 90 L 216 70 L 244 70", 244, 70, "#22c55e", "T06"),
-        ("M 198 130 L 236 130 L 254 112 L 284 112", 284, 112, "#38bdf8", "T07"),
+        ("M 134 130 L 96 130 L 78 112 L 48 112", 48, 112, "#22c55e", "T01"),
+        ("M 134 144 L 88 144 L 68 144 L 48 144", 48, 144, "#22c55e", "T02"),
+        ("M 134 158 L 96 158 L 78 176 L 48 176", 48, 176, "#22c55e", "T03"),
+        ("M 148 122 L 148 90 L 116 70 L 88 70", 88, 70, "#4ade80", "T04"),
+        ("M 166 122 L 166 70", 166, 70, "#4ade80", "T05"),
+        ("M 184 122 L 184 90 L 216 70 L 244 70", 244, 70, "#4ade80", "T06"),
+        ("M 198 130 L 236 130 L 254 112 L 284 112", 284, 112, "#22c55e", "T07"),
         ("M 198 144 L 284 144", 284, 144, "#22c55e", "T08"),
-        ("M 198 158 L 236 158 L 254 176 L 284 176", 284, 176, "#facc15", "T09"),
-        ("M 166 188 L 166 234 L 210 234 L 244 234", 244, 234, "#facc15", "T10"),
+        ("M 198 158 L 236 158 L 254 176 L 284 176", 284, 176, "#4ade80", "T09"),
+        ("M 166 188 L 166 234 L 210 234 L 244 234", 244, 234, "#86efac", "T10"),
     ]
 
     dots = []
     for gx in range(32, 312, 20):
         for gy in range(32, 312, 20):
-            dots.append(f'<circle cx="{gx}" cy="{gy}" r="0.9" fill="#17304a"/>')
+            dots.append(f'<circle cx="{gx}" cy="{gy}" r="0.9" fill="#1b2127"/>')
 
     holes = []
     for hx, hy in ((30, 30), (302, 30), (30, 306), (302, 306)):
         holes.append(
-            f'<circle cx="{hx}" cy="{hy}" r="6" fill="#060d16" stroke="#facc15" stroke-width="1.6"/>'
-            f'<circle cx="{hx}" cy="{hy}" r="2.2" fill="#18324d"/>'
+            f'<circle cx="{hx}" cy="{hy}" r="6" fill="#050708" stroke="#36404a" stroke-width="1.5"/>'
+            f'<circle cx="{hx}" cy="{hy}" r="2.2" fill="#1b2229"/>'
         )
 
     trace_els = []
     for idx, (path_d, lx, ly, col, lbl) in enumerate(traces):
         is_on = idx < active_nodes
         is_current = idx == min(active_nodes, 9) and done < goal
-        stroke = col if is_on else "#1c334d"
-        width = "2.4" if is_on else "1.6"
+        stroke = col if is_on else "#20272e"
+        width = "2.2" if is_on else "1.5"
         trace_els.append(
             f'<path d="{path_d}" fill="none" stroke="{stroke}" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round"/>'
         )
         if is_on:
-            trace_els.append(f'<circle cx="{lx}" cy="{ly}" r="7" fill="{col}" opacity="0.22"/>')
-            trace_els.append(f'<circle cx="{lx}" cy="{ly}" r="3.6" fill="{col}"/>')
+            trace_els.append(f'<circle cx="{lx}" cy="{ly}" r="7" fill="{col}" opacity="0.20"/>')
+            trace_els.append(f'<circle cx="{lx}" cy="{ly}" r="3.5" fill="{col}"/>')
         elif is_current:
-            trace_els.append(f'<circle class="pulse" cx="{lx}" cy="{ly}" r="7.5" fill="#facc15" opacity="0.32"/>')
-            trace_els.append(f'<circle class="pulse" cx="{lx}" cy="{ly}" r="3.6" fill="#facc15"/>')
+            trace_els.append(f'<circle class="pulse" cx="{lx}" cy="{ly}" r="7.5" fill="#86efac" opacity="0.30"/>')
+            trace_els.append(f'<circle class="pulse" cx="{lx}" cy="{ly}" r="3.5" fill="#86efac"/>')
         else:
-            trace_els.append(f'<circle cx="{lx}" cy="{ly}" r="3.4" fill="#0d1b2a" stroke="#2c4969" stroke-width="1.4"/>')
+            trace_els.append(f'<circle cx="{lx}" cy="{ly}" r="3.3" fill="#0b0e11" stroke="#303942" stroke-width="1.3"/>')
         ty = ly - 7 if ly < 210 else ly + 13
-        trace_els.append(f'<text x="{lx}" y="{ty}" text-anchor="middle" style="font-size:8px;fill:#5e81a3;font-family:{MONO};">{lbl}</text>')
+        trace_els.append(f'<text x="{lx}" y="{ty}" text-anchor="middle" style="font-size:8px;fill:#5d6873;font-family:{MONO};">{lbl}</text>')
 
     pins = []
     for py in (130, 144, 158, 172):
-        pins.append(f'<rect x="128" y="{py - 2}" width="6" height="4" rx="1" fill="#7aa2c7"/>')
-        pins.append(f'<rect x="198" y="{py - 2}" width="6" height="4" rx="1" fill="#7aa2c7"/>')
+        pins.append(f'<rect x="128" y="{py - 2}" width="6" height="4" rx="1" fill="#5b6670"/>')
+        pins.append(f'<rect x="198" y="{py - 2}" width="6" height="4" rx="1" fill="#5b6670"/>')
     for px in (148, 166, 184):
-        pins.append(f'<rect x="{px - 2}" y="116" width="4" height="6" rx="1" fill="#7aa2c7"/>')
-        pins.append(f'<rect x="{px - 2}" y="186" width="4" height="6" rx="1" fill="#7aa2c7"/>')
+        pins.append(f'<rect x="{px - 2}" y="116" width="4" height="6" rx="1" fill="#5b6670"/>')
+        pins.append(f'<rect x="{px - 2}" y="186" width="4" height="6" rx="1" fill="#5b6670"/>')
 
     wave_bars = []
     heights = [5, 11, 8, 16, 12, 19, 10, 14, 7, 12, 6]
     for i, h in enumerate(heights):
         bx = 44 + i * 7
         by = 250 - h // 2
-        c = "#22c55e" if i < 6 else "#38bdf8"
-        wave_bars.append(f'<rect x="{bx}" y="{by}" width="3.5" height="{h}" rx="1.5" fill="{c}" opacity="0.85"/>')
+        c = "#22c55e" if i % 2 == 0 else "#15803d"
+        wave_bars.append(f'<rect x="{bx}" y="{by}" width="3.5" height="{h}" rx="1.5" fill="{c}" opacity="0.9"/>')
 
     return f'''
-  <!-- PCB Left Panel (fixed dark) -->
-  <rect x="16" y="16" width="300" height="304" rx="8" fill="#09131f" stroke="#1e3a57" stroke-width="1.2"/>
+  <!-- PCB Left Panel (fixed near-black) -->
+  <rect x="16" y="16" width="300" height="304" rx="8" fill="#080a0c" stroke="#1f262d" stroke-width="1.2"/>
   {"".join(dots)}
   {"".join(holes)}
-  <text x="48" y="34" style="font-size:9px;fill:#6285a8;font-family:{MONO};letter-spacing:1px;">PCB // DB-DEV-03</text>
+  <text x="48" y="34" style="font-size:9px;fill:#67727d;font-family:{MONO};letter-spacing:1px;">PCB // DB-DEV-03</text>
   <text x="284" y="34" text-anchor="end" style="font-size:9px;fill:#22c55e;font-family:{MONO};">PWR: ON</text>
   {"".join(trace_els)}
   {"".join(pins)}
   <!-- Central MCU Chip -->
-  <rect x="134" y="122" width="64" height="64" rx="6" fill="#0f2136" stroke="#38bdf8" stroke-width="1.6"/>
-  <rect x="140" y="128" width="52" height="52" rx="3" fill="#091524" stroke="#1f3b5c" stroke-width="1"/>
-  <circle cx="145" cy="133" r="2" fill="#facc15"/>
-  <text x="166" y="153" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#e6f1ff;font-family:{MONO};">DB-MCU</text>
-  <text x="166" y="166" text-anchor="middle" style="font-size:8px;fill:#38bdf8;font-family:{MONO};">{active_nodes}/10 ON</text>
+  <rect x="134" y="122" width="64" height="64" rx="6" fill="#11161b" stroke="#22c55e" stroke-width="1.5"/>
+  <rect x="140" y="128" width="52" height="52" rx="3" fill="#090c0f" stroke="#1e272e" stroke-width="1"/>
+  <circle cx="145" cy="133" r="2" fill="#4ade80"/>
+  <text x="166" y="153" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#e4e8ec;font-family:{MONO};">DB-MCU</text>
+  <text x="166" y="166" text-anchor="middle" style="font-size:8px;fill:#4ade80;font-family:{MONO};">{active_nodes}/10 ON</text>
   <!-- Bottom silkscreen -->
-  <text x="44" y="231" style="font-size:8px;fill:#5e81a3;font-family:{MONO};">AMP // SIGNAL</text>
+  <text x="44" y="231" style="font-size:8px;fill:#5d6873;font-family:{MONO};">AMP // SIGNAL</text>
   {"".join(wave_bars)}
-  <text x="284" y="286" text-anchor="end" style="font-size:9px;fill:#7aa2c7;font-family:{MONO};">PUCPR · SENAI</text>
-  <text x="48" y="286" style="font-size:9px;fill:#facc15;font-family:{MONO};">{int(ratio * 100)}% ENERGIZED</text>
+  <text x="284" y="286" text-anchor="end" style="font-size:9px;fill:#6e7985;font-family:{MONO};">PUCPR · SENAI</text>
+  <text x="48" y="286" style="font-size:9px;fill:#4ade80;font-family:{MONO};">{int(ratio * 100)}% ENERGIZED</text>
 '''
 
 
@@ -190,7 +188,7 @@ def render(args, stats, t):
     tw = 490
     inner_x = tx + 18
 
-    # Pixel-block progress bar (20 blocks)
+    # Monochrome terminal-green segmented progress bar (20 blocks)
     blocks = []
     num_blocks = 20
     filled = round((done / args.goal) * num_blocks)
@@ -200,7 +198,7 @@ def render(args, stats, t):
     for i in range(num_blocks):
         bx = inner_x + i * (bw + gap)
         if i < filled:
-            col = t["accent_blue"] if i < 10 else (t["accent_green"] if i < 16 else t["accent_yellow"])
+            col = t["accent_bright"] if i == filled - 1 else t["accent_main"]
             blocks.append(f'<rect x="{bx}" y="{bar_y}" width="{bw}" height="11" rx="2" fill="{col}"/>')
         else:
             blocks.append(f'<rect x="{bx}" y="{bar_y}" width="{bw}" height="11" rx="2" fill="{t["track"]}"/>')
@@ -214,15 +212,14 @@ def render(args, stats, t):
 
     rows = [
         kv(166, "CONTRIBUIÇÕES", f"{total} de {args.goal} ({year_total} em {year_num})"),
-        kv(186, "CIRCUITO", f"{active_nodes}/10 trilhas ativas · {repos} repos públicos", t["accent_green"]),
+        kv(186, "CIRCUITO", f"{active_nodes}/10 trilhas ativas · {repos} repos públicos", t["accent_bright"]),
         kv(206, "OFFLINE MODE", "Guitarra · Piano · Games · Foto · Vôlei"),
     ]
 
-    # Recent uploads section inside terminal
     recent_els = []
     for idx, (date_str, repo_name, lang) in enumerate(recent[:3]):
         ry = 258 + idx * 20
-        dot_col = t["accent_green"] if idx == 0 else (t["accent_blue"] if idx == 1 else t["accent_yellow"])
+        dot_col = t["accent_bright"] if idx == 0 else (t["accent_main"] if idx == 1 else t["accent_dim"])
         recent_els.append(f'<circle cx="{inner_x + 4}" cy="{ry - 4}" r="3" fill="{dot_col}"/>')
         recent_els.append(
             f'<text x="{inner_x + 15}" y="{ry}" style="font-size:11px;fill:{t["sub"]};font-family:{MONO};">{escape(date_str)}</text>'
@@ -231,7 +228,7 @@ def render(args, stats, t):
             f'<text x="{inner_x + 62}" y="{ry}" style="font-size:11px;font-weight:700;fill:{t["text"]};font-family:{MONO};">{escape(trunc(repo_name, 32))}</text>'
         )
         recent_els.append(
-            f'<text x="{tx + tw - 18}" y="{ry}" text-anchor="end" style="font-size:10.5px;fill:{t["key"]};font-family:{MONO};">[{escape(lang)}]</text>'
+            f'<text x="{tx + tw - 18}" y="{ry}" text-anchor="end" style="font-size:10.5px;fill:{t["sub"]};font-family:{MONO};">[{escape(lang)}]</text>'
         )
 
     label = f"Card PCB e Terminal de {args.name}: {total} de {args.goal} contribuições"
@@ -248,19 +245,19 @@ def render(args, stats, t):
   <rect x="{tx}" y="16" width="{tw}" height="304" rx="8" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.2"/>
   <path d="M {tx} 24 Q {tx} 16 {tx + 8} 16 L {tx + tw - 8} 16 Q {tx + tw} 16 {tx + tw} 24 L {tx + tw} 42 L {tx} 42 Z" fill="{t["header_bg"]}"/>
   <line x1="{tx}" y1="42" x2="{tx + tw}" y2="42" stroke="{t["border"]}" stroke-width="1"/>
-  <rect x="{tx + 14}" y="25" width="8" height="8" rx="1.5" fill="{t["accent_blue"]}"/>
-  <rect x="{tx + 28}" y="25" width="8" height="8" rx="1.5" fill="{t["accent_green"]}"/>
-  <rect x="{tx + 42}" y="25" width="8" height="8" rx="1.5" fill="{t["accent_yellow"]}"/>
+  <rect x="{tx + 14}" y="25" width="8" height="8" rx="1.5" fill="{t["border"]}"/>
+  <rect x="{tx + 28}" y="25" width="8" height="8" rx="1.5" fill="{t["border"]}"/>
+  <rect x="{tx + 42}" y="25" width="8" height="8" rx="1.5" fill="{t["accent_main"]}"/>
   <text x="{tx + 62}" y="33" style="font-size:11px;fill:{t["sub"]};font-family:{MONO};">daniel@pucpr:~/perfil — bash</text>
 
   <!-- Terminal Header -->
-  <text x="{inner_x}" y="64" style="font-size:11px;fill:{t["accent_green"]};font-family:{MONO};">$ ./status --dev --recent</text>
+  <text x="{inner_x}" y="64" style="font-size:11px;fill:{t["accent_main"]};font-family:{MONO};">$ ./status --dev --recent</text>
   <text x="{inner_x}" y="90" style="font-size:20px;font-weight:700;fill:{t["text"]};font-family:{MONO};">{escape(args.name)}</text>
   <text x="{inner_x}" y="108" style="font-size:11.5px;fill:{t["sub"]};font-family:{MONO};">Full-Stack Dev · CC PUCPR (3º per.) · Téc. SENAI</text>
 
   <!-- Segmented Progress Bar -->
   {"".join(blocks)}
-  <text x="{tx + tw - 18}" y="133" text-anchor="end" style="font-size:11px;font-weight:700;fill:{t["accent_blue"]};font-family:{MONO};">{pct:.1f}%</text>
+  <text x="{tx + tw - 18}" y="133" text-anchor="end" style="font-size:11px;font-weight:700;fill:{t["accent_bright"]};font-family:{MONO};">{pct:.1f}%</text>
   <line x1="{inner_x}" y1="146" x2="{tx + tw - 18}" y2="146" stroke="{t["border"]}" stroke-width="1" stroke-dasharray="3,3"/>
 
   <!-- Telemetry Rows -->
@@ -268,7 +265,7 @@ def render(args, stats, t):
 
   <!-- Recent Uploads Section -->
   <line x1="{inner_x}" y1="220" x2="{tx + tw - 18}" y2="220" stroke="{t["border"]}" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="{inner_x}" y="238" style="font-size:10.5px;font-weight:700;fill:{t["accent_green"]};font-family:{MONO};">$ git log --recent-uploads -n 3</text>
+  <text x="{inner_x}" y="238" style="font-size:10.5px;font-weight:700;fill:{t["accent_main"]};font-family:{MONO};">$ git log --recent-uploads -n 3</text>
   {chr(10).join("  " + r for r in recent_els)}
 </svg>
 '''
