@@ -1,11 +1,12 @@
 """PCB Circuit + Dark Terminal Green Animated SVG Card Generator (pure stdlib).
 
-Generates dark (card.svg) and light (card-light.svg) variants driven by real GitHub
-contribution data and recently pushed public repositories.
+Uses native SVG SMIL animations (<animate>, <animateMotion>) so animations run reliably
+inside GitHub <img> tags across browsers.
 """
 import argparse
 import datetime as dt
 import json
+import math
 import os
 import urllib.request
 from html import escape
@@ -85,25 +86,33 @@ def trunc(text, maxlen):
     return text if len(text) <= maxlen else text[: maxlen - 1] + "…"
 
 
+def polyline_len(pts):
+    return sum(math.hypot(x2 - x1, y2 - y1) for (x1, y1), (x2, y2) in zip(pts, pts[1:]))
+
+
+def points_to_path(pts):
+    return "M " + " L ".join(f"{x} {y}" for x, y in pts)
+
+
 def build_pcb_panel(done, goal):
-    """Left panel: matte near-black PCB board with animated CPU, fuse trace, and signal bars."""
+    """Left panel: matte near-black PCB board with SMIL-animated CPU, burning fuse trace, and live EQ."""
     ratio = min(done / goal, 1.0)
     active_nodes = int(ratio * 10)
     if done > 0 and active_nodes == 0:
         active_nodes = 1
 
-    # Paths always start at the MCU chip and flow outward to the LED pad (for fuse animation direction)
+    # Each trace: (points list starting at MCU -> ending at LED, color, label)
     traces = [
-        ("M 134 130 L 96 130 L 78 112 L 48 112", 48, 112, "#22c55e", "T01"),
-        ("M 134 144 L 88 144 L 68 144 L 48 144", 48, 144, "#22c55e", "T02"),
-        ("M 134 158 L 96 158 L 78 176 L 48 176", 48, 176, "#22c55e", "T03"),
-        ("M 148 122 L 148 90 L 116 70 L 88 70", 88, 70, "#4ade80", "T04"),
-        ("M 166 122 L 166 70", 166, 70, "#4ade80", "T05"),
-        ("M 184 122 L 184 90 L 216 70 L 244 70", 244, 70, "#4ade80", "T06"),
-        ("M 198 130 L 236 130 L 254 112 L 284 112", 284, 112, "#22c55e", "T07"),
-        ("M 198 144 L 284 144", 284, 144, "#22c55e", "T08"),
-        ("M 198 158 L 236 158 L 254 176 L 284 176", 284, 176, "#4ade80", "T09"),
-        ("M 166 188 L 166 234 L 210 234 L 244 234", 244, 234, "#86efac", "T10"),
+        ([(134, 130), (96, 130), (78, 112), (48, 112)], "#22c55e", "T01"),
+        ([(134, 144), (88, 144), (48, 144)], "#22c55e", "T02"),
+        ([(134, 158), (96, 158), (78, 176), (48, 176)], "#22c55e", "T03"),
+        ([(148, 122), (148, 90), (116, 70), (88, 70)], "#4ade80", "T04"),
+        ([(166, 122), (166, 70)], "#4ade80", "T05"),
+        ([(184, 122), (184, 90), (216, 70), (244, 70)], "#4ade80", "T06"),
+        ([(198, 130), (236, 130), (254, 112), (284, 112)], "#22c55e", "T07"),
+        ([(198, 144), (284, 144)], "#22c55e", "T08"),
+        ([(198, 158), (236, 158), (254, 176), (284, 176)], "#4ade80", "T09"),
+        ([(166, 188), (166, 234), (244, 234)], "#86efac", "T10"),
     ]
 
     dots = []
@@ -119,33 +128,62 @@ def build_pcb_panel(done, goal):
         )
 
     trace_els = []
-    for idx, (path_d, lx, ly, col, lbl) in enumerate(traces):
+    for idx, (pts, col, lbl) in enumerate(traces):
+        path_d = points_to_path(pts)
+        length = round(polyline_len(pts), 1)
+        lx, ly = pts[-1]
         is_on = idx < active_nodes
         is_current = idx == min(active_nodes, 9) and done < goal
+
         if is_on:
-            # Solid lit trace + subtle traveling energy packet
+            # Solid lit green trace + traveling energy spark via SMIL
             trace_els.append(
-                f'<path d="{path_d}" fill="none" stroke="{col}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>'
+                f'<path d="{path_d}" fill="none" stroke="{col}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>'
             )
-            delay = f"{(idx * 0.45):.2f}s"
+            begin = f"{(idx * 0.4):.1f}s"
             trace_els.append(
-                f'<path class="flow" d="{path_d}" pathLength="100" fill="none" stroke="#bbf7d0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:{delay};"/>'
+                f'<circle cx="-20" cy="-20" r="2.2" fill="#bbf7d0" opacity="0.85">'
+                f'<animateMotion path="{path_d}" dur="2.6s" begin="{begin}" repeatCount="indefinite"/>'
+                f'</circle>'
             )
-            trace_els.append(f'<circle cx="{lx}" cy="{ly}" r="7" fill="{col}" opacity="0.20"/>')
+            trace_els.append(f'<circle cx="{lx}" cy="{ly}" r="7" fill="{col}" opacity="0.22"/>')
             trace_els.append(f'<circle cx="{lx}" cy="{ly}" r="3.5" fill="{col}"/>')
         elif is_current:
-            # Unlit base trace + burning fuse line + bright spark tip traveling from CPU to LED
+            # Unlit dark trace + burning gunpowder fuse lighting up progressively + spark at tip
             trace_els.append(
-                f'<path d="{path_d}" fill="none" stroke="#20272e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+                f'<path d="{path_d}" fill="none" stroke="#20272e" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>'
             )
             trace_els.append(
-                f'<path class="fuse-line" d="{path_d}" pathLength="100" fill="none" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+                f'<path d="{path_d}" fill="none" stroke="#4ade80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" '
+                f'stroke-dasharray="{length}" stroke-dashoffset="{length}">'
+                f'<animate attributeName="stroke-dashoffset" values="{length};0;0;{length}" keyTimes="0;0.72;0.90;1" dur="2.8s" repeatCount="indefinite"/>'
+                f'<animate attributeName="opacity" values="0.95;1;1;0.15" keyTimes="0;0.72;0.90;1" dur="2.8s" repeatCount="indefinite"/>'
+                f'</path>'
+            )
+            # Bright burning spark traveling right at the leading edge of the fuse
+            trace_els.append(
+                f'<circle r="5.5" fill="#4ade80" opacity="0.45">'
+                f'<animateMotion path="{path_d}" keyPoints="0;1;1;0" keyTimes="0;0.72;0.90;1" calcMode="linear" dur="2.8s" repeatCount="indefinite"/>'
+                f'<animate attributeName="opacity" values="0.5;0.6;0;0" keyTimes="0;0.72;0.76;1" dur="2.8s" repeatCount="indefinite"/>'
+                f'</circle>'
             )
             trace_els.append(
-                f'<path class="fuse-spark" d="{path_d}" pathLength="100" fill="none" stroke="#dcfce7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'
+                f'<circle r="2.8" fill="#ffffff">'
+                f'<animateMotion path="{path_d}" keyPoints="0;1;1;0" keyTimes="0;0.72;0.90;1" calcMode="linear" dur="2.8s" repeatCount="indefinite"/>'
+                f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.72;0.76;1" dur="2.8s" repeatCount="indefinite"/>'
+                f'</circle>'
             )
-            trace_els.append(f'<circle class="pulse" cx="{lx}" cy="{ly}" r="8" fill="#86efac" opacity="0.32"/>')
-            trace_els.append(f'<circle class="pulse" cx="{lx}" cy="{ly}" r="3.6" fill="#86efac"/>')
+            # Target LED lights up when fuse reaches it
+            trace_els.append(
+                f'<circle cx="{lx}" cy="{ly}" r="8.5" fill="#4ade80" opacity="0.15">'
+                f'<animate attributeName="opacity" values="0.12;0.12;0.55;0.12" keyTimes="0;0.70;0.82;1" dur="2.8s" repeatCount="indefinite"/>'
+                f'</circle>'
+            )
+            trace_els.append(
+                f'<circle cx="{lx}" cy="{ly}" r="3.6" fill="#86efac">'
+                f'<animate attributeName="fill" values="#303942;#303942;#86efac;#4ade80" keyTimes="0;0.70;0.76;1" dur="2.8s" repeatCount="indefinite"/>'
+                f'</circle>'
+            )
         else:
             trace_els.append(
                 f'<path d="{path_d}" fill="none" stroke="#20272e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -162,41 +200,67 @@ def build_pcb_panel(done, goal):
         pins.append(f'<rect x="{px - 2}" y="116" width="4" height="6" rx="1" fill="#5b6670"/>')
         pins.append(f'<rect x="{px - 2}" y="186" width="4" height="6" rx="1" fill="#5b6670"/>')
 
+    # Live Spotify-style audio equalizer bars (SMIL height + y centered at y=250)
     wave_bars = []
-    heights = [5, 11, 8, 16, 12, 19, 10, 14, 7, 12, 6]
-    for i, h in enumerate(heights):
+    bar_specs = [
+        (4, 16, 0.78),
+        (7, 22, 0.64),
+        (5, 18, 0.92),
+        (8, 26, 0.71),
+        (6, 20, 0.85),
+        (9, 28, 0.62),
+        (5, 22, 0.88),
+        (7, 24, 0.74),
+        (4, 17, 0.95),
+        (6, 21, 0.69),
+        (4, 14, 0.83),
+    ]
+    cy = 250
+    for i, (h_min, h_max, dur) in enumerate(bar_specs):
         bx = 44 + i * 7
-        by = 250 - h // 2
-        c = "#22c55e" if i % 2 == 0 else "#15803d"
-        delay = f"{(i * 0.14):.2f}s"
+        h_mid = (h_min + h_max) // 2
+        y_min = cy - h_min / 2
+        y_max = cy - h_max / 2
+        y_mid = cy - h_mid / 2
+        c = "#4ade80" if i % 3 == 0 else ("#22c55e" if i % 2 == 0 else "#16a34a")
+        begin = f"{(i * 0.11):.2f}s"
         wave_bars.append(
-            f'<rect class="eq-bar" x="{bx}" y="{by}" width="3.5" height="{h}" rx="1.5" fill="{c}" style="transform-box:fill-box;transform-origin:center;animation-delay:{delay};"/>'
+            f'<rect x="{bx}" y="{y_mid:.1f}" width="3.8" height="{h_mid}" rx="1.8" fill="{c}">'
+            f'<animate attributeName="height" values="{h_min};{h_max};{h_mid};{h_min + 3};{h_min}" dur="{dur}s" begin="{begin}" repeatCount="indefinite"/>'
+            f'<animate attributeName="y" values="{y_min:.1f};{y_max:.1f};{y_mid:.1f};{cy - (h_min + 3) / 2:.1f};{y_min:.1f}" dur="{dur}s" begin="{begin}" repeatCount="indefinite"/>'
+            f'</rect>'
         )
 
+    pct_int = int(ratio * 100)
     return f'''
   <!-- PCB Left Panel (fixed near-black) -->
   <rect x="16" y="16" width="300" height="304" rx="8" fill="#080a0c" stroke="#1f262d" stroke-width="1.2"/>
   {"".join(dots)}
   {"".join(holes)}
   <text x="48" y="34" style="font-size:9px;fill:#67727d;font-family:{MONO};letter-spacing:1px;">PCB // DB-DEV-03</text>
-  <text class="pwr-blink" x="284" y="34" text-anchor="end" style="font-size:9px;fill:#22c55e;font-family:{MONO};">PWR: ON</text>
+  <text x="284" y="34" text-anchor="end" style="font-size:9px;fill:#22c55e;font-family:{MONO};">PWR: ON<animate attributeName="opacity" values="1;0.45;1" dur="2.2s" repeatCount="indefinite"/></text>
   {"".join(trace_els)}
   {"".join(pins)}
-  <!-- Central MCU Chip (animated heartbeat glow + scanning ring) -->
-  <rect class="cpu-halo" x="130" y="118" width="72" height="72" rx="9" fill="none" stroke="#22c55e" stroke-width="2" opacity="0.28"/>
-  <rect class="cpu-border" x="134" y="122" width="64" height="64" rx="6" fill="#11161b" stroke="#22c55e" stroke-width="1.6"/>
+  <!-- Central MCU Chip (SMIL animated glow + scanning ring + blinking LED) -->
+  <rect x="130" y="118" width="72" height="72" rx="9" fill="none" stroke="#22c55e" stroke-width="2" stroke-opacity="0.25">
+    <animate attributeName="stroke-opacity" values="0.12;0.75;0.12" dur="2.0s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-width" values="1.4;3.2;1.4" dur="2.0s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="134" y="122" width="64" height="64" rx="6" fill="#11161b" stroke="#22c55e" stroke-width="1.6"/>
   <rect x="140" y="128" width="52" height="52" rx="3" fill="#090c0f" stroke="#1e272e" stroke-width="1"/>
-  <rect class="cpu-scan" x="140" y="128" width="52" height="52" rx="3" pathLength="100" fill="none" stroke="#4ade80" stroke-width="1.4"/>
-  <circle class="pulse" cx="145" cy="133" r="2.2" fill="#4ade80"/>
+  <rect x="140" y="128" width="52" height="52" rx="3" fill="none" stroke="#4ade80" stroke-width="1.6" stroke-dasharray="36 172" stroke-dashoffset="208">
+    <animate attributeName="stroke-dashoffset" from="208" to="0" dur="2.2s" repeatCount="indefinite"/>
+  </rect>
+  <circle cx="145" cy="133" r="2.2" fill="#4ade80">
+    <animate attributeName="opacity" values="1;0.15;1" dur="1.1s" repeatCount="indefinite"/>
+  </circle>
   <text x="166" y="153" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#e4e8ec;font-family:{MONO};">DB-MCU</text>
   <text x="166" y="166" text-anchor="middle" style="font-size:8px;fill:#4ade80;font-family:{MONO};">{active_nodes}/10 ON</text>
-  <!-- Bottom silkscreen -->
+  <!-- Bottom silkscreen: live EQ + moving ENERGIZED text -->
   <text x="44" y="231" style="font-size:8px;fill:#5d6873;font-family:{MONO};">AMP // SIGNAL</text>
   {"".join(wave_bars)}
   <text x="284" y="286" text-anchor="end" style="font-size:9px;fill:#6e7985;font-family:{MONO};">PUCPR · SENAI</text>
-  <g class="energized-slide">
-    <text x="46" y="286" style="font-size:9px;font-weight:700;fill:#4ade80;font-family:{MONO};">&gt;&gt; {int(ratio * 100)}% ENERGIZED</text>
-  </g>
+  <text x="44" y="286" style="font-size:9px;font-weight:700;fill:#4ade80;font-family:{MONO};">&gt;&gt; {pct_int}% ENERGIZED<animate attributeName="x" values="44;68;44" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.65;1" dur="2.8s" repeatCount="indefinite"/></text>
 '''
 
 
@@ -212,7 +276,6 @@ def render(args, stats, t):
     tw = 490
     inner_x = tx + 18
 
-    # Monochrome terminal-green segmented progress bar (20 blocks)
     blocks = []
     num_blocks = 20
     filled = round((done / args.goal) * num_blocks)
@@ -223,8 +286,14 @@ def render(args, stats, t):
         bx = inner_x + i * (bw + gap)
         if i < filled:
             col = t["accent_bright"] if i == filled - 1 else t["accent_main"]
-            cls = ' class="pulse"' if i == filled - 1 else ""
-            blocks.append(f'<rect{cls} x="{bx}" y="{bar_y}" width="{bw}" height="11" rx="2" fill="{col}"/>')
+            if i == filled - 1:
+                blocks.append(
+                    f'<rect x="{bx}" y="{bar_y}" width="{bw}" height="11" rx="2" fill="{col}">'
+                    f'<animate attributeName="opacity" values="1;0.3;1" dur="1.4s" repeatCount="indefinite"/>'
+                    f'</rect>'
+                )
+            else:
+                blocks.append(f'<rect x="{bx}" y="{bar_y}" width="{bw}" height="11" rx="2" fill="{col}"/>')
         else:
             blocks.append(f'<rect x="{bx}" y="{bar_y}" width="{bw}" height="11" rx="2" fill="{t["track"]}"/>')
 
@@ -258,30 +327,6 @@ def render(args, stats, t):
 
     label = f"Card PCB e Terminal de {args.name}: {total} de {args.goal} contribuições"
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="336" viewBox="0 0 840 336" role="img" aria-label="{escape(label)}">
-  <style>
-    .pulse {{ animation: pulse 1.8s ease-in-out infinite; }}
-    .pwr-blink {{ animation: pwr 2.6s ease-in-out infinite; }}
-    .cpu-halo {{ animation: halo 2.4s ease-in-out infinite; }}
-    .cpu-scan {{ stroke-dasharray: 22 78; animation: scan 3.2s linear infinite; }}
-    .flow {{ stroke-dasharray: 12 88; animation: flow 2.8s linear infinite; opacity: 0.75; }}
-    .fuse-line {{ stroke-dasharray: 100; stroke-dashoffset: 100; animation: fuse 3.0s ease-in-out infinite; }}
-    .fuse-spark {{ stroke-dasharray: 9 100; stroke-dashoffset: 109; animation: spark 3.0s ease-in-out infinite; }}
-    .eq-bar {{ animation: eq 1.4s ease-in-out infinite; }}
-    .energized-slide {{ animation: drift 2.6s ease-in-out infinite; }}
-    @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
-    @keyframes pwr {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.55; }} }}
-    @keyframes halo {{ 0%, 100% {{ opacity: 0.14; stroke-width: 1.5; }} 50% {{ opacity: 0.52; stroke-width: 3; }} }}
-    @keyframes scan {{ from {{ stroke-dashoffset: 100; }} to {{ stroke-dashoffset: 0; }} }}
-    @keyframes flow {{ from {{ stroke-dashoffset: 100; }} to {{ stroke-dashoffset: 0; }} }}
-    @keyframes fuse {{ 0% {{ stroke-dashoffset: 100; opacity: 0.9; }} 68% {{ stroke-dashoffset: 0; opacity: 1; }} 86% {{ stroke-dashoffset: 0; opacity: 0.95; }} 100% {{ stroke-dashoffset: 100; opacity: 0.2; }} }}
-    @keyframes spark {{ 0% {{ stroke-dashoffset: 109; opacity: 1; }} 68% {{ stroke-dashoffset: 0; opacity: 1; }} 80% {{ stroke-dashoffset: -10; opacity: 0; }} 100% {{ stroke-dashoffset: -10; opacity: 0; }} }}
-    @keyframes eq {{ 0%, 100% {{ transform: scaleY(0.65); }} 50% {{ transform: scaleY(1.22); }} }}
-    @keyframes drift {{ 0%, 100% {{ transform: translateX(0px); opacity: 0.95; }} 50% {{ transform: translateX(6px); opacity: 0.65; }} }}
-    @media (prefers-reduced-motion: reduce) {{
-      .pulse, .pwr-blink, .cpu-halo, .cpu-scan, .flow, .fuse-line, .fuse-spark, .eq-bar, .energized-slide {{ animation: none; }}
-      .fuse-line {{ stroke-dashoffset: 0; }}
-    }}
-  </style>
   <rect x="0.5" y="0.5" width="839" height="335" rx="12" fill="{t["bg"]}" stroke="{t["border"]}"/>
   {build_pcb_panel(done, args.goal)}
 
@@ -322,7 +367,7 @@ def main():
     ap.add_argument("--name", default="Daniel Bretzke")
     ap.add_argument("--goal", type=int, default=200)
     ap.add_argument("--contributions", type=int)
-    ap.add_argument("--year-contributions", type=int, default=62)
+    ap.add_argument("--year-contributions", type=int, default=67)
     ap.add_argument("--year", type=int, default=2026)
     ap.add_argument("--repos", type=int)
     args = ap.parse_args()
