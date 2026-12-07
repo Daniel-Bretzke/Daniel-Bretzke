@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="336" viewBox="0 0 840 336" role="img" aria-label="Card PCB e Terminal de Daniel Bretzke: 105 de 200 contribuições">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="336" viewBox="0 0 840 336" role="img" aria-label="Card PCB e Terminal de Daniel Bretzke: 108 de 200 contribuições">
   <style>
     .pulse { animation: pulse 1.8s ease-in-out infinite; }
+    .cursor { animation: cursor 1.4s ease-in-out infinite; }
     .pwr-blink { animation: pwr 2.6s ease-in-out infinite; }
     .cpu-halo { animation: halo 2.4s ease-in-out infinite; }
     .cpu-scan { stroke-dasharray: 22 78; animation: scan 3.2s linear infinite; }
@@ -8,8 +9,8 @@
     .fuse-line { stroke-dasharray: 100; stroke-dashoffset: 100; animation: fuse 3.0s ease-in-out infinite; }
     .fuse-spark { stroke-dasharray: 9 100; stroke-dashoffset: 109; animation: spark 3.0s ease-in-out infinite; }
     .eq-bar { animation: eq 1.4s ease-in-out infinite; }
-    .energized-slide { animation: drift 2.6s ease-in-out infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    @keyframes cursor { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.15; } }
     @keyframes pwr { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
     @keyframes halo { 0%, 100% { opacity: 0.14; stroke-width: 1.5; } 50% { opacity: 0.52; stroke-width: 3; } }
     @keyframes scan { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
@@ -17,9 +18,8 @@
     @keyframes fuse { 0% { stroke-dashoffset: 100; opacity: 0.9; } 68% { stroke-dashoffset: 0; opacity: 1; } 86% { stroke-dashoffset: 0; opacity: 0.95; } 100% { stroke-dashoffset: 100; opacity: 0.2; } }
     @keyframes spark { 0% { stroke-dashoffset: 109; opacity: 1; } 68% { stroke-dashoffset: 0; opacity: 1; } 80% { stroke-dashoffset: -10; opacity: 0; } 100% { stroke-dashoffset: -10; opacity: 0; } }
     @keyframes eq { 0%, 100% { transform: scaleY(0.65); } 50% { transform: scaleY(1.22); } }
-    @keyframes drift { 0%, 100% { transform: translateX(0px); opacity: 0.95; } 50% { transform: translateX(6px); opacity: 0.65; } }
     @media (prefers-reduced-motion: reduce) {
-      .pulse, .pwr-blink, .cpu-halo, .cpu-scan, .flow, .fuse-line, .fuse-spark, .eq-bar, .energized-slide { animation: none; }
+      .pulse, .cursor, .pwr-blink, .cpu-halo, .cpu-scan, .flow, .fuse-line, .fuse-spark, .eq-bar { animation: none; }
       .fuse-line { stroke-dashoffset: 0; }
     }
   </style>
@@ -45,9 +45,7 @@
   <text x="44" y="231" style="font-size:8px;fill:#5d6873;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">AMP // SIGNAL</text>
   <rect class="eq-bar" x="44" y="248" width="3.5" height="5" rx="1.5" fill="#22c55e" style="transform-box:fill-box;transform-origin:center;animation-delay:0.00s;"/><rect class="eq-bar" x="51" y="245" width="3.5" height="11" rx="1.5" fill="#15803d" style="transform-box:fill-box;transform-origin:center;animation-delay:0.14s;"/><rect class="eq-bar" x="58" y="246" width="3.5" height="8" rx="1.5" fill="#22c55e" style="transform-box:fill-box;transform-origin:center;animation-delay:0.28s;"/><rect class="eq-bar" x="65" y="242" width="3.5" height="16" rx="1.5" fill="#15803d" style="transform-box:fill-box;transform-origin:center;animation-delay:0.42s;"/><rect class="eq-bar" x="72" y="244" width="3.5" height="12" rx="1.5" fill="#22c55e" style="transform-box:fill-box;transform-origin:center;animation-delay:0.56s;"/><rect class="eq-bar" x="79" y="241" width="3.5" height="19" rx="1.5" fill="#15803d" style="transform-box:fill-box;transform-origin:center;animation-delay:0.70s;"/><rect class="eq-bar" x="86" y="245" width="3.5" height="10" rx="1.5" fill="#22c55e" style="transform-box:fill-box;transform-origin:center;animation-delay:0.84s;"/><rect class="eq-bar" x="93" y="243" width="3.5" height="14" rx="1.5" fill="#15803d" style="transform-box:fill-box;transform-origin:center;animation-delay:0.98s;"/><rect class="eq-bar" x="100" y="247" width="3.5" height="7" rx="1.5" fill="#22c55e" style="transform-box:fill-box;transform-origin:center;animation-delay:1.12s;"/><rect class="eq-bar" x="107" y="244" width="3.5" height="12" rx="1.5" fill="#15803d" style="transform-box:fill-box;transform-origin:center;animation-delay:1.26s;"/><rect class="eq-bar" x="114" y="247" width="3.5" height="6" rx="1.5" fill="#22c55e" style="transform-box:fill-box;transform-origin:center;animation-delay:1.40s;"/>
   <text x="284" y="286" text-anchor="end" style="font-size:9px;fill:#6e7985;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">PUCPR · SENAI</text>
-  <g class="energized-slide">
-    <text x="46" y="286" style="font-size:9px;font-weight:700;fill:#4ade80;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">&gt;&gt; 52% ENERGIZED</text>
-  </g>
+  <text x="46" y="286" style="font-size:9px;font-weight:700;fill:#4ade80;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">&gt;&gt; 54% ENERGIZED</text>
 
 
   <!-- Right Terminal Window -->
@@ -65,28 +63,17 @@
   <text x="352" y="108" style="font-size:11.5px;fill:#7a848e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">Full-Stack Dev · CC PUCPR (3º per.) · Téc. SENAI</text>
 
   <!-- Segmented Progress Bar -->
-  <rect x="352" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect x="371" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect x="390" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect x="409" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect x="428" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect x="447" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect x="466" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect x="485" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect x="504" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect class="pulse" x="523" y="124" width="15" height="11" rx="2" fill="#4ade80"/><rect x="542" y="124" width="15" height="11" rx="2" fill="#1a2026"/><rect x="561" y="124" width="15" height="11" rx="2" fill="#1a2026"/><rect x="580" y="124" width="15" height="11" rx="2" fill="#1a2026"/><rect x="599" y="124" width="15" height="11" rx="2" fill="#1a2026"/><rect x="618" y="124" width="15" height="11" rx="2" fill="#1a2026"/><rect x="637" y="124" width="15" height="11" rx="2" fill="#1a2026"/><rect x="656" y="124" width="15" height="11" rx="2" fill="#1a2026"/><rect x="675" y="124" width="15" height="11" rx="2" fill="#1a2026"/><rect x="694" y="124" width="15" height="11" rx="2" fill="#1a2026"/><rect x="713" y="124" width="15" height="11" rx="2" fill="#1a2026"/>
-  <text x="806" y="133" text-anchor="end" style="font-size:11px;font-weight:700;fill:#4ade80;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">52.5%</text>
-  <line x1="352" y1="146" x2="806" y2="146" stroke="#1e242a" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="352" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect x="371" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect x="390" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect x="409" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect x="428" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect x="447" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect x="466" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect x="485" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect x="504" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect x="523" y="124" width="15" height="11" rx="2" fill="#22c55e"/><rect class="pulse" x="542" y="124" width="15" height="11" rx="2" fill="#4ade80"/><rect x="561" y="124" width="15" height="11" rx="2" fill="#1a2026"/><rect x="580" y="124" width="15" height="11" rx="2" fill="#1a2026"/><rect x="599" y="124" width="15" height="11" rx="2" fill="#1a2026"/><rect x="618" y="124" width="15" height="11" rx="2" fill="#1a2026"/><rect x="637" y="124" width="15" height="11" rx="2" fill="#1a2026"/><rect x="656" y="124" width="15" height="11" rx="2" fill="#1a2026"/><rect x="675" y="124" width="15" height="11" rx="2" fill="#1a2026"/><rect x="694" y="124" width="15" height="11" rx="2" fill="#1a2026"/><rect x="713" y="124" width="15" height="11" rx="2" fill="#1a2026"/>
+  <text x="806" y="133" text-anchor="end" style="font-size:11px;font-weight:700;fill:#4ade80;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">54.0%</text>
 
-  <!-- Telemetry Rows -->
-    <text x="352" y="166" style="font-size:11.5px;font-weight:700;fill:#4ade80;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">CONTRIBUIÇÕES</text><text x="480" y="166" style="font-size:11.5px;fill:#e4e8ec;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">105 de 200 (68 em 2026)</text>
-  <text x="352" y="186" style="font-size:11.5px;font-weight:700;fill:#4ade80;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">CIRCUITO</text><text x="480" y="186" style="font-size:11.5px;fill:#4ade80;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">5/10 trilhas ativas · 9 repos públicos</text>
-  <text x="352" y="206" style="font-size:11.5px;font-weight:700;fill:#4ade80;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">OFFLINE MODE</text><text x="480" y="206" style="font-size:11.5px;fill:#e4e8ec;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">Guitarra · Piano · Games · Foto · Vôlei</text>
-
-  <!-- Recent Uploads Section -->
-  <line x1="352" y1="220" x2="806" y2="220" stroke="#1e242a" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="352" y="238" style="font-size:10.5px;font-weight:700;fill:#22c55e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">$ git log --recent-uploads -n 3</text>
-    <circle cx="356" cy="254" r="3" fill="#4ade80"/>
-  <text x="367" y="258" style="font-size:11px;fill:#7a848e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">10/09</text>
-  <text x="414" y="258" style="font-size:11px;font-weight:700;fill:#e4e8ec;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">Trabalho_Final-Desenvolvimento_…</text>
-  <text x="806" y="258" text-anchor="end" style="font-size:10.5px;fill:#7a848e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">[CSS]</text>
-  <circle cx="356" cy="274" r="3" fill="#22c55e"/>
-  <text x="367" y="278" style="font-size:11px;fill:#7a848e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">10/09</text>
-  <text x="414" y="278" style="font-size:11px;font-weight:700;fill:#e4e8ec;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">Sala07-TDS</text>
-  <text x="806" y="278" text-anchor="end" style="font-size:10.5px;fill:#7a848e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">[HTML]</text>
-  <circle cx="356" cy="294" r="3" fill="#15803d"/>
-  <text x="367" y="298" style="font-size:11px;fill:#7a848e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">06/04</text>
-  <text x="414" y="298" style="font-size:11px;font-weight:700;fill:#e4e8ec;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">ProjetoReact</text>
-  <text x="806" y="298" text-anchor="end" style="font-size:10.5px;fill:#7a848e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">[JavaScript]</text>
+  <!-- Embedded Classic CMD Console -->
+  <rect x="352" y="148" width="454" height="158" rx="6" fill="#06080a" stroke="#1e262e" stroke-width="1"/>
+    <text x="364" y="168" style="font-size:10.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;"><tspan style="fill:#4ade80;font-weight:700;">C:\Users\daniel&gt;</tspan><tspan dx="5" style="fill:#e4e8ec;">dev-status.exe</tspan></text>
+  <text x="364" y="186" style="font-size:10.5px;font-weight:700;fill:#22c55e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">[COMMITS]</text><text x="432" y="186" style="font-size:10.5px;fill:#d0d7de;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">108/200 total (71 em 2026) | 9 repos</text>
+  <text x="364" y="204" style="font-size:10.5px;font-weight:700;fill:#22c55e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">[CIRCUIT]</text><text x="432" y="204" style="font-size:10.5px;fill:#d0d7de;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">5/10 trilhas ativas | faltam 92 para 200</text>
+  <text x="364" y="222" style="font-size:10.5px;font-weight:700;fill:#4ade80;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">[RECENT ]</text><text x="432" y="222" style="font-size:10.5px;fill:#e4e8ec;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">10/09 Trabalho_Final-Desenvolvi…</text><text x="794" y="222" text-anchor="end" style="font-size:10px;fill:#7a848e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">[CSS]</text>
+  <text x="364" y="240" style="font-size:10.5px;font-weight:700;fill:#4ade80;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">[RECENT ]</text><text x="432" y="240" style="font-size:10.5px;fill:#e4e8ec;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">10/09 Sala07-TDS</text><text x="794" y="240" text-anchor="end" style="font-size:10px;fill:#7a848e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">[HTML]</text>
+  <text x="364" y="258" style="font-size:10.5px;font-weight:700;fill:#4ade80;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">[RECENT ]</text><text x="432" y="258" style="font-size:10.5px;fill:#e4e8ec;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">06/04 ProjetoReact</text><text x="794" y="258" text-anchor="end" style="font-size:10px;fill:#7a848e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">[JavaScript]</text>
+  <text x="364" y="276" style="font-size:10.5px;font-weight:700;fill:#22c55e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">[OFFLINE]</text><text x="432" y="276" style="font-size:10.5px;fill:#a5b0ba;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">guitarra · piano · games · foto · vôlei</text>
+  <text x="364" y="295" style="font-size:10.5px;font-weight:700;fill:#4ade80;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">C:\Users\daniel&gt;</text><rect class="cursor" x="466" y="285" width="6.5" height="11" rx="1" fill="#4ade80"/>
 </svg>

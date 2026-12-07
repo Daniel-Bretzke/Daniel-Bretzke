@@ -194,9 +194,7 @@ def build_pcb_panel(done, goal):
   <text x="44" y="231" style="font-size:8px;fill:#5d6873;font-family:{MONO};">AMP // SIGNAL</text>
   {"".join(wave_bars)}
   <text x="284" y="286" text-anchor="end" style="font-size:9px;fill:#6e7985;font-family:{MONO};">PUCPR · SENAI</text>
-  <g class="energized-slide">
-    <text x="46" y="286" style="font-size:9px;font-weight:700;fill:#4ade80;font-family:{MONO};">&gt;&gt; {int(ratio * 100)}% ENERGIZED</text>
-  </g>
+  <text x="46" y="286" style="font-size:9px;font-weight:700;fill:#4ade80;font-family:{MONO};">&gt;&gt; {int(ratio * 100)}% ENERGIZED</text>
 '''
 
 
@@ -228,38 +226,51 @@ def render(args, stats, t):
         else:
             blocks.append(f'<rect x="{bx}" y="{bar_y}" width="{bw}" height="11" rx="2" fill="{t["track"]}"/>')
 
-    def kv(y, key, val, val_color=None):
-        vc = val_color or t["text"]
-        return (
-            f'<text x="{inner_x}" y="{y}" style="font-size:11.5px;font-weight:700;fill:{t["key"]};font-family:{MONO};">{escape(key)}</text>'
-            f'<text x="{inner_x + 128}" y="{y}" style="font-size:11.5px;fill:{vc};font-family:{MONO};">{escape(val)}</text>'
-        )
+    # Embedded classic CMD console box below progress bar (always dark terminal interior)
+    cmd_x = inner_x
+    cmd_w = tw - 36
+    cx = cmd_x + 12
+    val_x = cx + 68
+    right_x = cmd_x + cmd_w - 12
 
-    rows = [
-        kv(166, "CONTRIBUIÇÕES", f"{total} de {args.goal} ({year_total} em {year_num})"),
-        kv(186, "CIRCUITO", f"{active_nodes}/10 trilhas ativas · {repos} repos públicos", t["accent_bright"]),
-        kv(206, "OFFLINE MODE", "Guitarra · Piano · Games · Foto · Vôlei"),
+    cmd_lines = [
+        (
+            f'<text x="{cx}" y="168" style="font-size:10.5px;font-family:{MONO};">'
+            f'<tspan style="fill:#4ade80;font-weight:700;">C:\\Users\\daniel&gt;</tspan>'
+            f'<tspan dx="5" style="fill:#e4e8ec;">dev-status.exe</tspan></text>'
+        ),
+        (
+            f'<text x="{cx}" y="186" style="font-size:10.5px;font-weight:700;fill:#22c55e;font-family:{MONO};">[COMMITS]</text>'
+            f'<text x="{val_x}" y="186" style="font-size:10.5px;fill:#d0d7de;font-family:{MONO};">{total}/{args.goal} total ({year_total} em {year_num}) | {repos} repos</text>'
+        ),
+        (
+            f'<text x="{cx}" y="204" style="font-size:10.5px;font-weight:700;fill:#22c55e;font-family:{MONO};">[CIRCUIT]</text>'
+            f'<text x="{val_x}" y="204" style="font-size:10.5px;fill:#d0d7de;font-family:{MONO};">{active_nodes}/10 trilhas ativas | faltam {max(args.goal - total, 0)} para {args.goal}</text>'
+        ),
     ]
 
-    recent_els = []
     for idx, (date_str, repo_name, lang) in enumerate(recent[:3]):
-        ry = 258 + idx * 20
-        dot_col = t["accent_bright"] if idx == 0 else (t["accent_main"] if idx == 1 else t["accent_dim"])
-        recent_els.append(f'<circle cx="{inner_x + 4}" cy="{ry - 4}" r="3" fill="{dot_col}"/>')
-        recent_els.append(
-            f'<text x="{inner_x + 15}" y="{ry}" style="font-size:11px;fill:{t["sub"]};font-family:{MONO};">{escape(date_str)}</text>'
+        ry = 222 + idx * 18
+        cmd_lines.append(
+            f'<text x="{cx}" y="{ry}" style="font-size:10.5px;font-weight:700;fill:#4ade80;font-family:{MONO};">[RECENT ]</text>'
+            f'<text x="{val_x}" y="{ry}" style="font-size:10.5px;fill:#e4e8ec;font-family:{MONO};">{escape(date_str)} {escape(trunc(repo_name, 26))}</text>'
+            f'<text x="{right_x}" y="{ry}" text-anchor="end" style="font-size:10px;fill:#7a848e;font-family:{MONO};">[{escape(lang)}]</text>'
         )
-        recent_els.append(
-            f'<text x="{inner_x + 62}" y="{ry}" style="font-size:11px;font-weight:700;fill:{t["text"]};font-family:{MONO};">{escape(trunc(repo_name, 32))}</text>'
-        )
-        recent_els.append(
-            f'<text x="{tx + tw - 18}" y="{ry}" text-anchor="end" style="font-size:10.5px;fill:{t["sub"]};font-family:{MONO};">[{escape(lang)}]</text>'
-        )
+
+    cmd_lines.append(
+        f'<text x="{cx}" y="276" style="font-size:10.5px;font-weight:700;fill:#22c55e;font-family:{MONO};">[OFFLINE]</text>'
+        f'<text x="{val_x}" y="276" style="font-size:10.5px;fill:#a5b0ba;font-family:{MONO};">guitarra · piano · games · foto · vôlei</text>'
+    )
+    cmd_lines.append(
+        f'<text x="{cx}" y="295" style="font-size:10.5px;font-weight:700;fill:#4ade80;font-family:{MONO};">C:\\Users\\daniel&gt;</text>'
+        f'<rect class="cursor" x="{cx + 102}" y="285" width="6.5" height="11" rx="1" fill="#4ade80"/>'
+    )
 
     label = f"Card PCB e Terminal de {args.name}: {total} de {args.goal} contribuições"
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="336" viewBox="0 0 840 336" role="img" aria-label="{escape(label)}">
   <style>
     .pulse {{ animation: pulse 1.8s ease-in-out infinite; }}
+    .cursor {{ animation: cursor 1.4s ease-in-out infinite; }}
     .pwr-blink {{ animation: pwr 2.6s ease-in-out infinite; }}
     .cpu-halo {{ animation: halo 2.4s ease-in-out infinite; }}
     .cpu-scan {{ stroke-dasharray: 22 78; animation: scan 3.2s linear infinite; }}
@@ -267,8 +278,8 @@ def render(args, stats, t):
     .fuse-line {{ stroke-dasharray: 100; stroke-dashoffset: 100; animation: fuse 3.0s ease-in-out infinite; }}
     .fuse-spark {{ stroke-dasharray: 9 100; stroke-dashoffset: 109; animation: spark 3.0s ease-in-out infinite; }}
     .eq-bar {{ animation: eq 1.4s ease-in-out infinite; }}
-    .energized-slide {{ animation: drift 2.6s ease-in-out infinite; }}
     @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
+    @keyframes cursor {{ 0%, 100% {{ opacity: 0.95; }} 50% {{ opacity: 0.15; }} }}
     @keyframes pwr {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.55; }} }}
     @keyframes halo {{ 0%, 100% {{ opacity: 0.14; stroke-width: 1.5; }} 50% {{ opacity: 0.52; stroke-width: 3; }} }}
     @keyframes scan {{ from {{ stroke-dashoffset: 100; }} to {{ stroke-dashoffset: 0; }} }}
@@ -276,9 +287,8 @@ def render(args, stats, t):
     @keyframes fuse {{ 0% {{ stroke-dashoffset: 100; opacity: 0.9; }} 68% {{ stroke-dashoffset: 0; opacity: 1; }} 86% {{ stroke-dashoffset: 0; opacity: 0.95; }} 100% {{ stroke-dashoffset: 100; opacity: 0.2; }} }}
     @keyframes spark {{ 0% {{ stroke-dashoffset: 109; opacity: 1; }} 68% {{ stroke-dashoffset: 0; opacity: 1; }} 80% {{ stroke-dashoffset: -10; opacity: 0; }} 100% {{ stroke-dashoffset: -10; opacity: 0; }} }}
     @keyframes eq {{ 0%, 100% {{ transform: scaleY(0.65); }} 50% {{ transform: scaleY(1.22); }} }}
-    @keyframes drift {{ 0%, 100% {{ transform: translateX(0px); opacity: 0.95; }} 50% {{ transform: translateX(6px); opacity: 0.65; }} }}
     @media (prefers-reduced-motion: reduce) {{
-      .pulse, .pwr-blink, .cpu-halo, .cpu-scan, .flow, .fuse-line, .fuse-spark, .eq-bar, .energized-slide {{ animation: none; }}
+      .pulse, .cursor, .pwr-blink, .cpu-halo, .cpu-scan, .flow, .fuse-line, .fuse-spark, .eq-bar {{ animation: none; }}
       .fuse-line {{ stroke-dashoffset: 0; }}
     }}
   </style>
@@ -302,15 +312,10 @@ def render(args, stats, t):
   <!-- Segmented Progress Bar -->
   {"".join(blocks)}
   <text x="{tx + tw - 18}" y="133" text-anchor="end" style="font-size:11px;font-weight:700;fill:{t["accent_bright"]};font-family:{MONO};">{pct:.1f}%</text>
-  <line x1="{inner_x}" y1="146" x2="{tx + tw - 18}" y2="146" stroke="{t["border"]}" stroke-width="1" stroke-dasharray="3,3"/>
 
-  <!-- Telemetry Rows -->
-  {chr(10).join("  " + r for r in rows)}
-
-  <!-- Recent Uploads Section -->
-  <line x1="{inner_x}" y1="220" x2="{tx + tw - 18}" y2="220" stroke="{t["border"]}" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="{inner_x}" y="238" style="font-size:10.5px;font-weight:700;fill:{t["accent_main"]};font-family:{MONO};">$ git log --recent-uploads -n 3</text>
-  {chr(10).join("  " + r for r in recent_els)}
+  <!-- Embedded Classic CMD Console -->
+  <rect x="{cmd_x}" y="148" width="{cmd_w}" height="158" rx="6" fill="#06080a" stroke="#1e262e" stroke-width="1"/>
+  {chr(10).join("  " + line for line in cmd_lines)}
 </svg>
 '''
 
