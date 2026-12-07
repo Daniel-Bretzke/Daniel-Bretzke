@@ -8,7 +8,7 @@
 </div>
 
 <p align="center">
-  <sub><b>Como ler o card:</b> o núcleo <code>DB-MCU</code> se expande automaticamente em uma <b>hiperárvore PCB</b> conforme minhas contribuições reais crescem, dobrando a meta exponencialmente a cada nível (<code>200 → 400 → 800 → 1600 → 3200...</code>) sem nunca travar em 100%. Cada nível concluído vira hub com anel de hiperconexão e abre o dobro de novos ramos (<code>8 → 16 → 32 → 64</code>), enquanto o ramo ativo queima como um pavio até o próximo marco. Atualizado diariamente via GitHub Actions.</sub>
+  <sub><b>Como ler o card:</b> o núcleo <code>DB-MCU</code> cresce automaticamente em uma <b>hiperárvore PCB orgânica</b> (trilhas de 0°/90°/45° balanceadas nos 4 quadrantes) conforme minhas contribuições reais sobem, dobrando a meta exponencialmente a cada nível (<code>200 → 400 → 800 → 1600 → 3200...</code>) sem nunca travar em 100%. Cada nível concluído vira hub de expansão para novos ramos (<code>12 → +16 → +32 → +48</code>), enquanto o ramo ativo queima como um pavio até o próximo marco. Atualizado diariamente via GitHub Actions.</sub>
 </p>
 
 ---
