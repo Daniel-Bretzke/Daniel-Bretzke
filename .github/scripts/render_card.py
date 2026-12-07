@@ -259,7 +259,7 @@ def render(args, stats, t):
 
     cmd_lines.append(
         f'<text x="{cx}" y="276" style="font-size:10.5px;font-weight:700;fill:#22c55e;font-family:{MONO};">[OFFLINE]</text>'
-        f'<text x="{val_x}" y="276" style="font-size:10.5px;fill:#a5b0ba;font-family:{MONO};">guitarra · piano · games · foto · vôlei</text>'
+        f'<text x="{val_x}" y="276" style="font-size:10.5px;fill:#a5b0ba;font-family:{MONO};">guitarra · piano · games · fotografia · vôlei</text>'
     )
     cmd_lines.append(
         f'<text x="{cx}" y="295" style="font-size:10.5px;font-weight:700;fill:#4ade80;font-family:{MONO};">C:\\Users\\daniel&gt;</text>'
