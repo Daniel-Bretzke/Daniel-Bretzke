@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="336" viewBox="0 0 840 336" role="img" aria-label="Card PCB e Terminal de Daniel Bretzke: 104 de 200 contribuições">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="336" viewBox="0 0 840 336" role="img" aria-label="Card PCB e Terminal de Daniel Bretzke: 105 de 200 contribuições">
   <style>
     .pulse { animation: pulse 1.8s ease-in-out infinite; }
     .pwr-blink { animation: pwr 2.6s ease-in-out infinite; }
@@ -66,11 +66,11 @@
 
   <!-- Segmented Progress Bar -->
   <rect x="352" y="124" width="15" height="11" rx="2" fill="#16a34a"/><rect x="371" y="124" width="15" height="11" rx="2" fill="#16a34a"/><rect x="390" y="124" width="15" height="11" rx="2" fill="#16a34a"/><rect x="409" y="124" width="15" height="11" rx="2" fill="#16a34a"/><rect x="428" y="124" width="15" height="11" rx="2" fill="#16a34a"/><rect x="447" y="124" width="15" height="11" rx="2" fill="#16a34a"/><rect x="466" y="124" width="15" height="11" rx="2" fill="#16a34a"/><rect x="485" y="124" width="15" height="11" rx="2" fill="#16a34a"/><rect x="504" y="124" width="15" height="11" rx="2" fill="#16a34a"/><rect class="pulse" x="523" y="124" width="15" height="11" rx="2" fill="#15803d"/><rect x="542" y="124" width="15" height="11" rx="2" fill="#dde3e8"/><rect x="561" y="124" width="15" height="11" rx="2" fill="#dde3e8"/><rect x="580" y="124" width="15" height="11" rx="2" fill="#dde3e8"/><rect x="599" y="124" width="15" height="11" rx="2" fill="#dde3e8"/><rect x="618" y="124" width="15" height="11" rx="2" fill="#dde3e8"/><rect x="637" y="124" width="15" height="11" rx="2" fill="#dde3e8"/><rect x="656" y="124" width="15" height="11" rx="2" fill="#dde3e8"/><rect x="675" y="124" width="15" height="11" rx="2" fill="#dde3e8"/><rect x="694" y="124" width="15" height="11" rx="2" fill="#dde3e8"/><rect x="713" y="124" width="15" height="11" rx="2" fill="#dde3e8"/>
-  <text x="806" y="133" text-anchor="end" style="font-size:11px;font-weight:700;fill:#15803d;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">52.0%</text>
+  <text x="806" y="133" text-anchor="end" style="font-size:11px;font-weight:700;fill:#15803d;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">52.5%</text>
   <line x1="352" y1="146" x2="806" y2="146" stroke="#cfd6dd" stroke-width="1" stroke-dasharray="3,3"/>
 
   <!-- Telemetry Rows -->
-    <text x="352" y="166" style="font-size:11.5px;font-weight:700;fill:#15803d;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">CONTRIBUIÇÕES</text><text x="480" y="166" style="font-size:11.5px;fill:#11161a;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">104 de 200 (67 em 2026)</text>
+    <text x="352" y="166" style="font-size:11.5px;font-weight:700;fill:#15803d;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">CONTRIBUIÇÕES</text><text x="480" y="166" style="font-size:11.5px;fill:#11161a;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">105 de 200 (68 em 2026)</text>
   <text x="352" y="186" style="font-size:11.5px;font-weight:700;fill:#15803d;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">CIRCUITO</text><text x="480" y="186" style="font-size:11.5px;fill:#15803d;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">5/10 trilhas ativas · 9 repos públicos</text>
   <text x="352" y="206" style="font-size:11.5px;font-weight:700;fill:#15803d;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">OFFLINE MODE</text><text x="480" y="206" style="font-size:11.5px;fill:#11161a;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;">Guitarra · Piano · Games · Foto · Vôlei</text>
 
