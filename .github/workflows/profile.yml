@@ -29,3 +29,17 @@ jobs:
           git diff --cached --quiet || git commit -m "chore: update profile card"
           git pull --rebase -q
           git push
+
+  bonsai:
+    needs: card
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      # egorthinks/git-bonsai (main @ 2026-12-06, reviewed src/action.ts — talks only to api.github.com)
+      - uses: egorthinks/git-bonsai@d968719b0071aba5aeec8373019ddf70214af706
+        with:
+          output-dir: assets/bonsai
+          season: auto
+          commit-message: "chore: update git-bonsai"

@@ -8,7 +8,7 @@
 </div>
 
 <p align="center">
-  <sub><b>Como ler o card:</b> cada trilha da placa (T01–T10) acende a cada 20 contribuições reais rumo à meta de 200 (0,5% por contribuição); o terminal à direita lista os 3 repositórios públicos atualizados mais recentemente. Atualizado diariamente via GitHub Actions.</sub>
+  <sub><b>Como ler o card:</b> cada trilha da placa (T01–T10) acende a cada 20 contribuições reais rumo à meta de 200 (0,5% por contribuição); a trilha em construção pulsa como um pavio até o próximo marco, e o terminal à direita lista os 3 repositórios públicos atualizados mais recentemente. Atualizado diariamente via GitHub Actions.</sub>
 </p>
 
 ---
@@ -54,31 +54,49 @@ Gosto de construir aplicações de ponta a ponta, do front-end ao banco de dados
 
 ## Stack
 
-**Linguagens** &nbsp;
-<img src="https://img.shields.io/badge/Python-111518?style=flat-square&logo=python&logoColor=22c55e" alt="Python">
-<img src="https://img.shields.io/badge/JavaScript-111518?style=flat-square&logo=javascript&logoColor=22c55e" alt="JavaScript">
-<img src="https://img.shields.io/badge/C-111518?style=flat-square&logo=c&logoColor=22c55e" alt="C">
-<img src="https://img.shields.io/badge/Java-111518?style=flat-square&logo=openjdk&logoColor=22c55e" alt="Java">
-<img src="https://img.shields.io/badge/PHP-111518?style=flat-square&logo=php&logoColor=22c55e" alt="PHP">
-<img src="https://img.shields.io/badge/SQL-111518?style=flat-square&logo=postgresql&logoColor=22c55e" alt="SQL">
+**Linguagens**
+<p align="left">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" height="36" alt="Python" title="Python" />
+  <img width="10" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" height="36" alt="JavaScript" title="JavaScript" />
+  <img width="10" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" height="36" alt="C" title="C" />
+  <img width="10" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" height="36" alt="Java" title="Java" />
+  <img width="10" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" height="36" alt="PHP" title="PHP" />
+</p>
 
-**Front-end** &nbsp;
-<img src="https://img.shields.io/badge/React-111518?style=flat-square&logo=react&logoColor=22c55e" alt="React">
-<img src="https://img.shields.io/badge/HTML5-111518?style=flat-square&logo=html5&logoColor=22c55e" alt="HTML5">
-<img src="https://img.shields.io/badge/CSS3-111518?style=flat-square&logo=css3&logoColor=22c55e" alt="CSS3">
+**Front-end**
+<p align="left">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" height="36" alt="React" title="React" />
+  <img width="10" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" height="36" alt="HTML5" title="HTML5" />
+  <img width="10" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" height="36" alt="CSS3" title="CSS3" />
+</p>
 
-**Back-end e Banco** &nbsp;
-<img src="https://img.shields.io/badge/Node.js-111518?style=flat-square&logo=nodedotjs&logoColor=22c55e" alt="Node.js">
-<img src="https://img.shields.io/badge/Express-111518?style=flat-square&logo=express&logoColor=22c55e" alt="Express">
-<img src="https://img.shields.io/badge/PostgreSQL-111518?style=flat-square&logo=postgresql&logoColor=22c55e" alt="PostgreSQL">
-<img src="https://img.shields.io/badge/MySQL-111518?style=flat-square&logo=mysql&logoColor=22c55e" alt="MySQL">
+**Back-end e Banco**
+<p align="left">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" height="36" alt="Node.js" title="Node.js" />
+  <img width="10" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" height="36" alt="PostgreSQL" title="PostgreSQL" />
+  <img width="10" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" height="36" alt="MySQL" title="MySQL" />
+</p>
 
-**Hardware e Ferramentas** &nbsp;
-<img src="https://img.shields.io/badge/Arduino-111518?style=flat-square&logo=arduino&logoColor=22c55e" alt="Arduino">
-<img src="https://img.shields.io/badge/Processing-111518?style=flat-square&logo=processingfoundation&logoColor=22c55e" alt="Processing">
-<img src="https://img.shields.io/badge/Git-111518?style=flat-square&logo=git&logoColor=22c55e" alt="Git">
-<img src="https://img.shields.io/badge/GitHub-111518?style=flat-square&logo=github&logoColor=22c55e" alt="GitHub">
-<img src="https://img.shields.io/badge/VS%20Code-111518?style=flat-square&logo=visualstudiocode&logoColor=22c55e" alt="VS Code">
+**Hardware e Ferramentas**
+<p align="left">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" height="36" alt="Arduino" title="Arduino" />
+  <img width="10" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/processing/processing-original.svg" height="36" alt="Processing" title="Processing" />
+  <img width="10" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" height="36" alt="Git" title="Git" />
+  <img width="10" />
+  <img src="https://skillicons.dev/icons?i=github" height="36" alt="GitHub" title="GitHub" />
+  <img width="10" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" height="36" alt="VS Code" title="VS Code" />
+</p>
 
 ---
 
@@ -92,7 +110,15 @@ Gosto de construir aplicações de ponta a ponta, do front-end ao banco de dados
 ## Contato
 
 <p>
-  <a href="https://www.linkedin.com/in/daniel-bretzke/"><img src="https://img.shields.io/badge/LinkedIn-111518?style=for-the-badge&logo=linkedin&logoColor=22c55e" alt="LinkedIn"></a>
+  <a href="https://www.linkedin.com/in/daniel-bretzke/"><img src="https://img.shields.io/badge/LinkedIn-111518?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzIyYzU1ZSI+PHBhdGggZD0iTTE5IDNINWEyIDIgMCAwIDAtMiAydjE0YTIgMiAwIDAgMCAyIDJoMTRhMiAyIDAgMCAwIDItMlY1YTIgMiAwIDAgMC0yLTJ6TTguMyAxOC41SDUuNlY5LjloMi43djguNnpNNyA4LjdhMS42IDEuNiAwIDEgMSAwLTMuMiAxLjYgMS42IDAgMCAxIDAgMy4yem0xMS41IDkuOGgtMi43di00LjJjMC0xIDAtMi4zLTEuNC0yLjMtMS40IDAtMS42IDEuMS0xLjYgMi4ydjQuM2gtMi43VjkuOWgyLjZ2MS4yaC4wNGMuNC0uNyAxLjMtMS40IDIuNi0xLjQgMi44IDAgMy4zIDEuOCAzLjMgNC4ydjQuNnoiLz48L3N2Zz4=" alt="LinkedIn"></a>
   <a href="mailto:danielbretzke1234@gmail.com"><img src="https://img.shields.io/badge/Gmail-111518?style=for-the-badge&logo=gmail&logoColor=22c55e" alt="Gmail"></a>
   <a href="https://www.instagram.com/bretzkedani/"><img src="https://img.shields.io/badge/Instagram-111518?style=for-the-badge&logo=instagram&logoColor=22c55e" alt="Instagram"></a>
 </p>
+
+---
+
+<div align="center">
+  <img src="./assets/bonsai/bonsai.gif" alt="Bonsai gerado pelo histórico de commits de Daniel Bretzke" width="240">
+  <br>
+  <sub>Bonsai em pixel art cultivado pelo histórico de commits com <a href="https://github.com/egorthinks/git-bonsai">git-bonsai</a> por Egor Fedorov.</sub>
+</div>
