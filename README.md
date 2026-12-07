@@ -8,7 +8,7 @@
 </div>
 
 <p align="center">
-  <sub><b>Como ler o card:</b> cada trilha da placa (T01–T10) acende a cada 20 contribuições reais rumo à meta de 200 (0,5% por contribuição); a trilha em construção pulsa como um pavio até o próximo marco, e o terminal à direita lista os 3 repositórios públicos atualizados mais recentemente. Atualizado diariamente via GitHub Actions.</sub>
+  <sub><b>Como ler o card:</b> o núcleo <code>DB-MCU</code> se expande automaticamente em uma <b>hiperárvore PCB</b> conforme minhas contribuições reais crescem, dobrando a meta exponencialmente a cada nível (<code>200 → 400 → 800 → 1600 → 3200...</code>) sem nunca travar em 100%. Cada nível concluído vira hub com anel de hiperconexão e abre o dobro de novos ramos (<code>8 → 16 → 32 → 64</code>), enquanto o ramo ativo queima como um pavio até o próximo marco. Atualizado diariamente via GitHub Actions.</sub>
 </p>
 
 ---
